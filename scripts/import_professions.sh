@@ -4,7 +4,7 @@ set -euo pipefail
 
 echo "Importation des professions IMDb..."
 
-MSYS_NO_PATHCONV=1 docker compose exec -T db sh -c '
+MSYS_NO_PATHCONV=1 docker compose exec -T -e IMDB_DATABASE="${IMDB_DATABASE:-}" db sh -c '
   set -eu
 
   gzip -dc /var/lib/mysql-files/name.basics.tsv.gz |
@@ -27,7 +27,7 @@ MSYS_NO_PATHCONV=1 docker compose exec -T db sh -c '
     mariadb \
       -u"$MARIADB_USER" \
       -p"$MARIADB_PASSWORD" \
-      "$MARIADB_DATABASE" \
+      "${IMDB_DATABASE:-$MARIADB_DATABASE}" \
       -e "INSERT IGNORE INTO Profession (nomProfession) VALUES ('\''$profession'\'');"
   done
 '
