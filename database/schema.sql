@@ -143,3 +143,7 @@ CREATE TABLE OeuvreConnue (
     CONSTRAINT fk_connue_oeuvre
         FOREIGN KEY (tconst) REFERENCES Oeuvre(tconst)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Index pour optimiser la recherche par nom et par titre
+CREATE INDEX idx_personne_nom ON Personne(primaryName);
+CREATE INDEX idx_oeuvre_titre ON Oeuvre(primaryTitle(191));
